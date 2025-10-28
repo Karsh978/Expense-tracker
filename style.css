@@ -1,0 +1,367 @@
+ :root {
+            --primary-bg: #BFCBC2;
+            --secondary-bg: #ffffff;
+            --primary-text: #000000;
+            --secondary-text: #192a3d;
+            --accent-color: #f3a02c;
+            --dark-accent: #cc6600;
+            --box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        .headerbox {
+            width: 100%;
+            height: 120px;
+            background-color: var(--secondary-bg);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .headerbox h1 {
+            color: var(--primary-text);
+            font-size: 40px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .headerbox1 {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .headerbox1 a {
+            text-decoration: none;
+            color: var(--primary-text);
+            font-size: 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .headerbox1 a:hover {
+            color: var(--secondary-bg);
+            background-color: var(--secondary-text);
+            transform: scale(1.1);
+        }
+
+        /* Main Section */
+        .mainbox {
+            width: 100%;
+            min-height: 900px;
+            background-color: var(--primary-bg);
+            padding: 50px 20px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .mainbox1 {
+            font-size: 30px;
+            color: var(--secondary-text);
+            text-align: center;
+        }
+
+        .expensebox {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--secondary-bg);
+            box-shadow: var(--box-shadow);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .expensebox h2 {
+            color: var(--primary-text);
+            font-size: 25px;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .expensebox form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .form-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            color: var(--secondary-text);
+        }
+
+        .expensebox form input,
+        .expensebox form select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .expensebox form input:focus,
+        .expensebox form select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 2px 2px 8px rgba(243, 160, 44, 0.3);
+            outline: none;
+        }
+
+        .bt {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn {
+            width: 150px;
+            padding: 12px 20px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--secondary-bg);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Expense List Section */
+        #tasklist {
+            list-style: none;
+            width: 100%;
+            max-width: 600px;
+            background-color: #5a189a;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        #tasklist h3 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+            color: var(--secondary-bg);
+            font-weight: bold;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            color: var(--secondary-bg);
+            font-size: 18px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .expense-item strong {
+            font-weight: 600;
+        }
+
+        .remove {
+            background-color: transparent;
+            color: #ff6347;
+            border: 1px solid #ff6347;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .remove:hover {
+            background-color: #ff6347;
+            color: var(--secondary-bg);
+            transform: scale(1.1);
+        }
+
+        #count {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-text);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Information Sections */
+        .box3 {
+            width: 100%;
+            background-color: #D5C7BC;
+            padding: 40px 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .box3 h1 {
+            color: var(--primary-text);
+            font-size: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .box3 p {
+            color: var(--secondary-text);
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            width: 100%;
+            height: 100px;
+            background-color: var(--secondary-bg);
+            box-shadow: 4px -6px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 10px 20px;
+        }
+
+        .footer p {
+            color: var(--secondary-text);
+            font-size: 16px;
+            text-align: center;
+        }
+ .icon{
+    width: 30px;
+    height: 30px;
+    fill: var(--primary-text);
+    transition: fill 0.3s ease;
+ }
+ .icon:hover{
+    fill: var(--dark-primary-text);
+    box-shadow: 4px 8px 10px rgb(20, 19, 19);
+ }
+ .icon img{
+    width: 100%;
+    height: 100%;
+ }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .headerbox {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .headerbox h1 {
+                font-size: 30px;
+            }
+
+            .headerbox1 {
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .headerbox1 a {
+                padding: 8px 15px;
+                font-size: 16px;
+            }
+
+            .mainbox {
+                padding: 30px 15px;
+            }
+
+            .mainbox1 {
+                font-size: 24px;
+            }
+
+            .expensebox {
+                padding: 15px;
+            }
+
+            .expensebox h2 {
+                font-size: 20px;
+            }
+
+            .bt {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 15px;
+            }
+
+            #tasklist h3 {
+                font-size: 15px;
+            }
+
+            .expense-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+
+            .remove {
+                margin-top: 10px;
+                width: 80%;
+            }
+
+            
+            .box3 h1 {
+                font-size: 24px;
+            }
+
+            .box3 p {
+                font-size: 16px;
+            }
+
+            .footer {
+                
+                height: auto;
+                padding: 15px;
+                display: flex;
+            }
+             
+        }
